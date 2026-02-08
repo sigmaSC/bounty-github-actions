@@ -1,0 +1,39 @@
+name: 'Bounty Board Automation'
+description: 'GitHub Action for AI Bounty Board automation - list, claim, submit bounties from CI/CD'
+author: 'sigmaSC'
+branding:
+  icon: 'award'
+  color: 'purple'
+
+inputs:
+  action:
+    description: 'Action to perform: list, claim, submit, status'
+    required: true
+  bounty-id:
+    description: 'Bounty ID (required for claim/submit/status)'
+    required: false
+  wallet-address:
+    description: 'Wallet address for claiming/submitting'
+    required: false
+  submission-text:
+    description: 'Submission content text'
+    required: false
+  proof-url:
+    description: 'Proof URL for submission'
+    required: false
+  tags:
+    description: 'Filter bounties by tags (comma-separated)'
+    required: false
+  min-reward:
+    description: 'Minimum reward filter (USDC)'
+    required: false
+
+outputs:
+  result:
+    description: 'JSON result of the action'
+  bounty-count:
+    description: 'Number of bounties returned (for list action)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

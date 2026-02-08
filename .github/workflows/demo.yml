@@ -1,0 +1,23 @@
+name: Bounty Board Demo
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+jobs:
+  list-bounties:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List Open Bounties
+        uses: ./
+        with:
+          action: list
+          tags: coding,agents
+          min-reward: '10'
+
+      - name: Check Specific Bounty
+        uses: ./
+        with:
+          action: status
+          bounty-id: '10'
